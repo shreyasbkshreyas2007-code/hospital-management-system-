@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Hospital Administration Dashboard</h1>
+            <p class="page-subtitle">Overview of registered patients, medical staff, and scheduled appointments.</p>
+        </div>
+        <div class="actions-cell">
+            <a th:href="@{/patients/new}" class="btn btn-primary">+ Register Patient</a>
+            <a th:href="@{/appointments/new}" class="btn btn-accent">+ Book Appointment</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="stats-grid" aria-label="Summary metrics">
+        <div class="stat-card">
+            <div class="stat-label">Registered Patients</div>
+            <div class="stat-value" th:text="${patientCount}">0</div>
+            <div class="stat-meta"><a th:href="@{/patients}">Manage patient directory &rarr;</a></div>
+        </div>
+        <div class="stat-card accent">
+            <div class="stat-label">Doctors on Roster</div>
+            <div class="stat-value" th:text="${doctorCount}">0</div>
+            <div class="stat-meta"><a th:href="@{/doctors}">View doctor directory &rarr;</a></div>
+        </div>
+        <div class="stat-card warning">
+            <div class="stat-label">Total Appointments</div>
+            <div class="stat-value" th:text="${appointmentCount}">0</div>
+            <div class="stat-meta">
+                <span th:text="${bookedCount} + ' Booked'"></span> &bull;
+                <span th:text="${completedCount} + ' Completed'"></span> &bull;
+                <span th:text="${cancelledCount} + ' Cancelled'"></span>
+            </div>
+        </div>
+    </section>
+
+    <div class="two-col-grid">
+        <section class="card">
+            <h2 class="card-title">Upcoming Booked Appointments (Next 7 Days)</h2>
+            <div th:if="${#lists.isEmpty(upcomingAppointments)}" class="alert alert-info">
+                No upcoming booked appointments in the next 7 days.
+            </div>
+            <div th:unless="${#lists.isEmpty(upcomingAppointments)}" class="table-responsive">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date &amp; Time</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="appt : ${upcomingAppointments}">
+                        <td th:text="${appt.appointmentCode}">APT-5001</td>
+                        <td th:text="${appt.patient.fullName}">Aarav Sharma</td>
+                        <td th:text="${appt.doctor.fullName}">Dr. Ananya Rao</td>
+                        <td>
+                            <span th:text="${appt.appointmentDate}"></span>
+                            <span th:text="${appt.appointmentTime}"></span>
+                        </td>
+                        <td>
+                            <span class="badge badge-booked" th:text="${appt.status.displayName}">Booked</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 0.85rem;">
+                <a th:href="@{/appointments}" class="btn btn-secondary btn-sm">View All Appointments</a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Background Reminder Thread Monitor</h2>
+            <p class="page-subtitle" style="margin-bottom: 0.75rem;">
+                Demonstrates a custom Java <code>Thread</code> subclass (<code>AppointmentMonitorThread</code>) started via <code>start()</code>.
+            </p>
+            <div class="detail-list" style="margin-bottom: 0.85rem;">
+                <div class="detail-item">
+                    <strong>Thread Name</strong>
+                    <span th:text="${threadName}">HMS-Appointment-Reminder-Thread</span>
+                </div>
+                <div class="detail-item">
+                    <strong>State / Alive</strong>
+                    <span th:text="${threadState} + ' (alive=' + ${threadAlive} + ')'">TIMED_WAITING</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Completed Cycles</strong>
+                    <span th:text="${threadCycles}">1</span>
+                </div>
+            </div>
+            <ul class="log-list">
+                <li th:each="entry : ${threadLogs}" th:text="${entry}">Log entry</li>
+            </ul>
+            <div style="margin-top: 0.85rem;">
+                <a th:href="@{/oop-demo}" class="btn btn-secondary btn-sm">Open OOP Concepts Showcase</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

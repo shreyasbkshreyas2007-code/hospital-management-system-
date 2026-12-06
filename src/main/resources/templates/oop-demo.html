@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('OOP Concepts Showcase')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>OOP in Java — Live Concepts Showcase</h1>
+            <p class="page-subtitle">Interactive server-side demonstrations of every course OOP requirement (zero JavaScript).</p>
+        </div>
+    </div>
+
+    <div class="two-col-grid">
+        <!-- 1. Interface: Resizable -->
+        <section class="card">
+            <h2 class="card-title">1. Interface (<code>Resizable</code> &amp; <code>ClinicNoticePanel</code>)</h2>
+            <p class="page-subtitle" style="margin-bottom: 0.75rem;">
+                Calls <code>resizeWidth(int)</code> and <code>resizeHeight(int)</code> via a <code>Resizable</code> reference.
+                Allowed width: 120–720 px; height: 120–420 px.
+            </p>
+            <div th:if="${resizeSuccess}" class="alert alert-success" th:text="${resizeSuccess}"></div>
+            <div th:if="${resizeError}" class="alert alert-error" th:text="${resizeError}"></div>
+
+            <form method="post" th:action="@{/oop-demo/resize}" class="toolbar">
+                <div class="form-group" style="flex:1;">
+                    <label for="panelWidth">Width (px)</label>
+                    <input id="panelWidth" type="number" name="width" th:value="${panel.width}" required>
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label for="panelHeight">Height (px)</label>
+                    <input id="panelHeight" type="number" name="height" th:value="${panel.height}" required>
+                </div>
+                <div style="align-self: flex-end;">
+                    <button type="submit" class="btn btn-primary">Resize Panel</button>
+                </div>
+            </form>
+
+            <div class="resizable-stage">
+                <div class="resizable-box"
+                     th:style="'width:' + ${panel.width} + 'px; height:' + ${panel.height} + 'px;'">
+                    <strong th:text="${panel.title}">OPD Notice Board Panel</strong>
+                    <span th:text="${panel.width} + ' px × ' + ${panel.height} + ' px'">320 px × 180 px</span>
+                    <small th:text="'Area (Integer autoboxed): ' + ${panel.areaPixels} + ' px²'"></small>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Wrapper Classes & Autoboxing/Unboxing -->
+        <section class="card">
+            <h2 class="card-title">2. Wrapper Classes &amp; Autoboxing / Unboxing</h2>
+            <p class="page-subtitle" style="margin-bottom: 0.75rem;">
+                Uses <code>Integer.valueOf()</code> and <code>Double.valueOf()</code>, unboxes for age/discount math,
+                and autoboxes back into <code>WrapperDemoResult</code>.
+            </p>
+            <div th:if="${wrapperError}" class="alert alert-error" th:text="${wrapperError}"></div>
+
+            <form method="post" th:action="@{/oop-demo/wrapper}" class="toolbar">
+                <div class="form-group" style="flex:1;">
+                    <label for="birthYear">Birth Year</label>
+                    <input id="birthYear" type="text" name="birthYear" th:value="${birthYearInput}" required>
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label for="baseFee">Base Fee</label>
+                    <input id="baseFee" type="text" name="baseFee" th:value="${baseFeeInput}" required>
+                </div>
+                <div style="align-self: flex-end;">
+                    <button type="submit" class="btn btn-accent">Calculate</button>
+                </div>
+            </form>
+
+            <div th:if="${wrapperResult}" class="alert alert-info">
+                <strong>Category:</strong> <span th:text="${wrapperResult.categoryLabel}"></span><br>
+                <strong>Calculated Age (Integer):</strong> <span th:text="${wrapperResult.calculatedAge}"></span> years<br>
+                <strong>Base Fee (Double):</strong> <span th:text="${wrapperResult.baseFee}"></span> &rarr;
+                <strong>Final Fee (Double):</strong> <span th:text="${wrapperResult.finalFee}"></span>
+            </div>
+        </section>
+
+        <!-- 3. Enum.valueOf() + Custom Exception (try/catch/throw/finally) -->
+        <section class="card">
+            <h2 class="card-title">3. Enum <code>valueOf()</code> &amp; Custom Exception</h2>
+            <p class="page-subtitle" style="margin-bottom: 0.75rem;">
+                Enter <code>BOOKED</code>, <code>COMPLETED</code>, <code>CANCELLED</code>, or an invalid value (e.g., <code>PENDING</code>)
+                to trigger <code>try / catch / throw / finally</code> with <code>InvalidHospitalDataException</code>.
+            </p>
+            <div th:if="${enumSuccess}" class="alert alert-success" th:text="${enumSuccess}"></div>
+            <div th:if="${enumError}" class="alert alert-error" th:text="${enumError}"></div>
+
+            <form method="post" th:action="@{/oop-demo/status-parse}" class="toolbar">
+                <div class="form-group" style="flex:1;">
+                    <label for="rawStatus">Status Text</label>
+                    <input id="rawStatus" type="text" name="rawStatus" th:value="${statusInput}" required>
+                </div>
+                <div style="align-self: flex-end;">
+                    <button type="submit" class="btn btn-primary">Parse via valueOf()</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 4. Threads -->
+        <section class="card">
+            <h2 class="card-title">4. Multithreading (<code>AppointmentMonitorThread extends Thread</code>)</h2>
+            <p class="page-subtitle" style="margin-bottom: 0.75rem;">
+                Uses <code>super(threadName)</code> in constructor and runs via <code>start()</code>.
+            </p>
+            <div class="detail-list" style="margin-bottom: 0.75rem;">
+                <div class="detail-item">
+                    <strong>Thread Name</strong>
+                    <span th:text="${threadName}"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>JVM Thread State</strong>
+                    <span th:text="${threadState} + ' (alive=' + ${threadAlive} + ')'"></span>
+                </div>
+                <div class="detail-item">
+                    <strong>Cycles Executed</strong>
+                    <span th:text="${threadCycles}"></span>
+                </div>
+            </div>
+            <ul class="log-list">
+                <li th:each="entry : ${threadLogs}" th:text="${entry}"></li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- 5. Inheritance & Polymorphism -->
+    <section class="card">
+        <h2 class="card-title">5. Inheritance &amp; Runtime Polymorphism (<code>List&lt;Person&gt;</code>)</h2>
+        <p class="page-subtitle" style="margin-bottom: 0.85rem;">
+            Both <code>Patient</code> and <code>Doctor</code> extend the abstract <code>Person</code> base class and override
+            <code>getRoleLabel()</code> and <code>getDisplaySummary()</code>.
+        </p>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                <tr>
+                    <th>Polymorphic Role (<code>person.getRoleLabel()</code>)</th>
+                    <th>Overridden Summary (<code>person.getDisplaySummary()</code>)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="person : ${polymorphicPeople}">
+                    <td><strong th:text="${person.roleLabel}">Patient</strong></td>
+                    <td th:text="${person.displaySummary}">Summary</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

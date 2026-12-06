@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Confirm Delete Patient')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Confirm Patient Deletion</h1>
+            <p class="page-subtitle">Please confirm before removing this patient record from the database.</p>
+        </div>
+    </div>
+
+    <section class="card">
+        <div class="alert alert-error">
+            Are you sure you want to delete patient
+            <strong th:text="${patient.fullName}">Name</strong>
+            (<span th:text="${patient.patientCode}">PAT-1001</span>)?
+            Any appointments linked to this patient will also be removed.
+        </div>
+
+        <form method="post" th:action="@{/patients/{id}/delete(id=${patient.id})}" class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete Patient</button>
+            <a th:href="@{/patients/{id}(id=${patient.id})}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

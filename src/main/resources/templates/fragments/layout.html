@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | CityCare Hospital Management System'">Hospital Management System</title>
+    <link rel="stylesheet" th:href="@{/css/hospital.css}">
+</head>
+<body>
+
+<header th:fragment="navbar(activePage)" class="topbar">
+    <div class="topbar-inner">
+        <a th:href="@{/}" class="brand">
+            <span class="brand-mark">+</span>
+            <div>
+                <div class="brand-title">CityCare Hospital Management</div>
+                <div class="brand-subtitle">OOP in Java Mini-Project &bull; Spring Boot &amp; Thymeleaf</div>
+            </div>
+        </a>
+        <nav aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a th:href="@{/}" th:classappend="${activePage == 'dashboard'} ? 'active'">Dashboard</a></li>
+                <li><a th:href="@{/patients}" th:classappend="${activePage == 'patients'} ? 'active'">Patients</a></li>
+                <li><a th:href="@{/doctors}" th:classappend="${activePage == 'doctors'} ? 'active'">Doctors</a></li>
+                <li><a th:href="@{/appointments}" th:classappend="${activePage == 'appointments'} ? 'active'">Appointments</a></li>
+                <li><a th:href="@{/oop-demo}" th:classappend="${activePage == 'oop-demo'} ? 'active'">OOP Concepts</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="alerts" th:remove="tag">
+    <div th:if="${successMessage}" class="alert alert-success" role="status" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" role="alert" th:text="${errorMessage}"></div>
+</div>
+
+<footer th:fragment="footer" class="footer">
+    CityCare Hospital Management System &bull; Embedded H2 Database &bull; Fictional Sample Data Only
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Patient Details')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${patient.fullName}">Patient Name</h1>
+            <p class="page-subtitle" th:text="${patient.displaySummary}">Polymorphic patient summary</p>
+        </div>
+        <div class="actions-cell">
+            <a th:href="@{/patients/{id}/edit(id=${patient.id})}" class="btn btn-accent">Edit Patient</a>
+            <a th:href="@{/patients/{id}/delete-confirm(id=${patient.id})}" class="btn btn-danger">Delete</a>
+            <a th:href="@{/patients}" class="btn btn-secondary">&larr; Directory</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="card">
+        <h2 class="card-title">Patient Profile</h2>
+        <div class="detail-list">
+            <div class="detail-item">
+                <strong>Patient ID</strong>
+                <span th:text="${patient.patientCode}">PAT-1001</span>
+            </div>
+            <div class="detail-item">
+                <strong>Full Name</strong>
+                <span th:text="${patient.fullName}">Aarav Sharma</span>
+            </div>
+            <div class="detail-item">
+                <strong>Date of Birth</strong>
+                <span th:text="${patient.dateOfBirth}">1996-04-18</span>
+            </div>
+            <div class="detail-item">
+                <strong>Calculated Age (Integer Wrapper)</strong>
+                <span th:text="${patient.age} + ' years'">28 years</span>
+            </div>
+            <div class="detail-item">
+                <strong>Gender</strong>
+                <span th:text="${patient.gender.displayName}">Male</span>
+            </div>
+            <div class="detail-item">
+                <strong>Phone</strong>
+                <span th:text="${patient.phone}">+91-98100-11223</span>
+            </div>
+            <div class="detail-item">
+                <strong>Email</strong>
+                <span th:text="${patient.email}">aarav@example.org</span>
+            </div>
+            <div class="detail-item">
+                <strong>Address</strong>
+                <span th:text="${patient.address}">Address</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

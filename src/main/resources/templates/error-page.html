@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar('dashboard')}"></header>
+
+<main class="container">
+    <section class="card">
+        <h1 th:text="${errorTitle} ?: 'Unexpected Error'">Error</h1>
+        <div class="alert alert-error" th:text="${errorMessage} ?: 'An error occurred while processing your request.'"></div>
+        <a th:href="@{/}" class="btn btn-primary">Return to Dashboard</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

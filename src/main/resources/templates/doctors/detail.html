@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Doctor Details')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${doctor.fullName}">Doctor Name</h1>
+            <p class="page-subtitle" th:text="${doctor.displaySummary}">Polymorphic doctor summary</p>
+        </div>
+        <a th:href="@{/doctors}" class="btn btn-secondary">&larr; Back to Directory</a>
+    </div>
+
+    <section class="card">
+        <h2 class="card-title">Doctor Profile</h2>
+        <div class="detail-list">
+            <div class="detail-item">
+                <strong>Doctor ID</strong>
+                <span th:text="${doctor.doctorCode}">DOC-101</span>
+            </div>
+            <div class="detail-item">
+                <strong>Specialization</strong>
+                <span th:text="${doctor.specialization}">Cardiology</span>
+            </div>
+            <div class="detail-item">
+                <strong>Phone</strong>
+                <span th:text="${doctor.phone}">+91-90001-10101</span>
+            </div>
+            <div class="detail-item">
+                <strong>Email</strong>
+                <span th:text="${doctor.email}">email</span>
+            </div>
+            <div class="detail-item">
+                <strong>Availability Schedule</strong>
+                <span th:text="${doctor.availabilitySchedule}">Mon - Fri</span>
+            </div>
+            <div class="detail-item">
+                <strong>Current Status</strong>
+                <span th:if="${doctor.available}" class="badge badge-available">Available</span>
+                <span th:unless="${doctor.available}" class="badge badge-leave">On Leave</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

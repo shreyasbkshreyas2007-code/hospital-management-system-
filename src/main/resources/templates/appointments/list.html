@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Appointments')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Appointments</h1>
+            <p class="page-subtitle">View, filter, update status, or cancel scheduled hospital appointments.</p>
+        </div>
+        <a th:href="@{/appointments/new}" class="btn btn-primary">+ Book Appointment</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="card">
+        <form method="get" th:action="@{/appointments}" class="toolbar">
+            <label for="apptKeyword" class="page-subtitle" style="margin:0;">Search:</label>
+            <input id="apptKeyword" type="text" name="keyword" th:value="${keyword}"
+                   placeholder="Patient, Doctor, or Appointment Code..." style="min-width: 240px; flex: 1;">
+
+            <label for="statusFilter" class="page-subtitle" style="margin:0;">Status:</label>
+            <select id="statusFilter" name="status">
+                <option value="ALL" th:selected="${selectedStatus == 'ALL'}">All Statuses</option>
+                <option th:each="st : ${statuses}"
+                        th:value="${st.name()}"
+                        th:text="${st.displayName}"
+                        th:selected="${selectedStatus == st.name()}"></option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a th:href="@{/appointments}" class="btn btn-secondary">Reset</a>
+        </form>
+
+        <div th:if="${#lists.isEmpty(appointments)}" class="alert alert-info">
+            No appointments match the current filter.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(appointments)}" class="table-responsive">
+            <table>
+                <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date &amp; Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Update Status / Cancel</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="appt : ${appointments}">
+                    <td th:text="${appt.appointmentCode}">APT-5001</td>
+                    <td>
+                        <strong th:text="${appt.patient.fullName}">Aarav Sharma</strong><br>
+                        <small class="page-subtitle" th:text="${appt.patient.patientCode}">PAT-1001</small>
+                    </td>
+                    <td>
+                        <strong th:text="${appt.doctor.fullName}">Dr. Ananya Rao</strong><br>
+                        <small class="page-subtitle" th:text="${appt.doctor.specialization}">Cardiology</small>
+                    </td>
+                    <td>
+                        <span th:text="${appt.appointmentDate}">2026-12-07</span><br>
+                        <small class="page-subtitle" th:text="${appt.appointmentTime}">10:30</small>
+                    </td>
+                    <td th:text="${appt.reason}">Checkup</td>
+                    <td>
+                        <span th:if="${appt.status.name() == 'BOOKED'}" class="badge badge-booked">Booked</span>
+                        <span th:if="${appt.status.name() == 'COMPLETED'}" class="badge badge-completed">Completed</span>
+                        <span th:if="${appt.status.name() == 'CANCELLED'}" class="badge badge-cancelled">Cancelled</span>
+                    </td>
+                    <td>
+                        <div class="actions-cell">
+                            <form method="post" th:action="@{/appointments/{id}/status(id=${appt.id})}" class="inline-form">
+                                <label th:for="'statusSelect-' + ${appt.id}" class="page-subtitle" style="display:none;">Status</label>
+                                <select th:id="'statusSelect-' + ${appt.id}" name="statusInput" style="padding: 0.3rem 0.45rem; font-size: 0.82rem;">
+                                    <option th:each="st : ${statuses}"
+                                            th:value="${st.name()}"
+                                            th:text="${st.name()}"
+                                            th:selected="${appt.status == st}"></option>
+                                </select>
+                                <button type="submit" class="btn btn-accent btn-sm">Update</button>
+                            </form>
+
+                            <form th:if="${appt.status.name() != 'CANCELLED'}"
+                                  method="post"
+                                  th:action="@{/appointments/{id}/cancel(id=${appt.id})}"
+                                  class="inline-form">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

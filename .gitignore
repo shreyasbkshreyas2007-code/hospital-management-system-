@@ -1,0 +1,5 @@
+﻿target/
+oracleJdk-27/
+.vscode/
+.idea/
+*.log

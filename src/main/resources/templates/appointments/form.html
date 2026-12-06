@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Book Appointment')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Book Appointment</h1>
+            <p class="page-subtitle">Schedule a visit for an existing patient with an available doctor.</p>
+        </div>
+        <a th:href="@{/appointments}" class="btn btn-secondary">&larr; Back to Appointments</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="card">
+        <form method="post" th:action="@{/appointments}" th:object="${appointmentForm}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="patientId">Select Patient</label>
+                    <select id="patientId" th:field="*{patientId}" required>
+                        <option value="">-- Choose Patient --</option>
+                        <option th:each="p : ${patients}"
+                                th:value="${p.id}"
+                                th:text="${p.patientCode + ' - ' + p.fullName}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorId">Select Doctor</label>
+                    <select id="doctorId" th:field="*{doctorId}" required>
+                        <option value="">-- Choose Doctor --</option>
+                        <option th:each="d : ${doctors}"
+                                th:value="${d.id}"
+                                th:text="${d.doctorCode + ' - ' + d.fullName + ' (' + d.specialization + (d.available ? '' : ' - On Leave') + ')'}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('doctorId')}" th:errors="*{doctorId}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentDate">Appointment Date</label>
+                    <input id="appointmentDate" type="date" th:field="*{appointmentDate}" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('appointmentDate')}" th:errors="*{appointmentDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentTime">Appointment Time</label>
+                    <input id="appointmentTime" type="time" th:field="*{appointmentTime}" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('appointmentTime')}" th:errors="*{appointmentTime}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="statusInput">Initial Status (parsed via AppointmentStatus.valueOf)</label>
+                    <select id="statusInput" th:field="*{statusInput}">
+                        <option th:each="st : ${statuses}"
+                                th:value="${st.name()}"
+                                th:text="${st.name()}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="reason">Reason for Appointment</label>
+                    <textarea id="reason" rows="3" th:field="*{reason}" required
+                              placeholder="Describe symptoms or consultation purpose..."></textarea>
+                    <span class="field-error" th:if="${#fields.hasErrors('reason')}" th:errors="*{reason}"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                <a th:href="@{/appointments}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

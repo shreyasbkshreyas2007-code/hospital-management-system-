@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Add Doctor')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Add Doctor to Directory</h1>
+            <p class="page-subtitle">Register a medical specialist and set their consultation schedule.</p>
+        </div>
+        <a th:href="@{/doctors}" class="btn btn-secondary">&larr; Back to Directory</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="card">
+        <form method="post" th:action="@{/doctors}" th:object="${doctor}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="doctorCode">Doctor ID</label>
+                    <input id="doctorCode" type="text" th:field="*{doctorCode}" required placeholder="e.g. DOC-105">
+                    <span class="field-error" th:if="${#fields.hasErrors('doctorCode')}" th:errors="*{doctorCode}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input id="fullName" type="text" th:field="*{fullName}" required placeholder="e.g. Dr. Kavita Joshi">
+                    <span class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Specialization</label>
+                    <input id="specialization" type="text" th:field="*{specialization}" required placeholder="e.g. Dermatology">
+                    <span class="field-error" th:if="${#fields.hasErrors('specialization')}" th:errors="*{specialization}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="availabilitySchedule">Consultation Schedule</label>
+                    <input id="availabilitySchedule" type="text" th:field="*{availabilitySchedule}" required
+                           placeholder="e.g. Mon - Fri, 10:00 AM - 04:00 PM">
+                    <span class="field-error" th:if="${#fields.hasErrors('availabilitySchedule')}" th:errors="*{availabilitySchedule}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" type="text" th:field="*{phone}" required placeholder="e.g. +91-90001-10505">
+                    <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" th:field="*{email}" required placeholder="e.g. kavita.joshi@citycare.example.org">
+                    <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="available">Availability Status</label>
+                    <select id="available" th:field="*{available}">
+                        <option value="true">Available for Appointments</option>
+                        <option value="false">On Leave</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Doctor</button>
+                <a th:href="@{/doctors}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Patients')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Patient Directory</h1>
+            <p class="page-subtitle">Search, view, register, edit, or remove patient records.</p>
+        </div>
+        <a th:href="@{/patients/new}" class="btn btn-primary">+ Register Patient</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="card">
+        <form method="get" th:action="@{/patients}" class="toolbar">
+            <label for="patientSearch" class="page-subtitle" style="margin:0;">Search:</label>
+            <input id="patientSearch" type="text" name="keyword" th:value="${keyword}"
+                   placeholder="Name, Patient ID, phone, or email..." style="min-width: 260px; flex: 1;">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a th:href="@{/patients}" class="btn btn-secondary">Clear</a>
+        </form>
+
+        <div th:if="${#lists.isEmpty(patients)}" class="alert alert-info">
+            No patients matched your search criteria.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(patients)}" class="table-responsive">
+            <table>
+                <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Full Name</th>
+                    <th>Age / DOB</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="patient : ${patients}">
+                    <td th:text="${patient.patientCode}">PAT-1001</td>
+                    <td>
+                        <a th:href="@{/patients/{id}(id=${patient.id})}" th:text="${patient.fullName}">Aarav Sharma</a>
+                    </td>
+                    <td>
+                        <span th:text="${patient.age} + ' yrs'">28 yrs</span>
+                        <small class="page-subtitle" th:text="'(' + ${patient.dateOfBirth} + ')'"></small>
+                    </td>
+                    <td th:text="${patient.gender.displayName}">Male</td>
+                    <td th:text="${patient.phone}">+91-98100-11223</td>
+                    <td th:text="${patient.email}">aarav@example.org</td>
+                    <td>
+                        <div class="actions-cell">
+                            <a th:href="@{/patients/{id}(id=${patient.id})}" class="btn btn-secondary btn-sm">View</a>
+                            <a th:href="@{/patients/{id}/edit(id=${patient.id})}" class="btn btn-accent btn-sm">Edit</a>
+                            <a th:href="@{/patients/{id}/delete-confirm(id=${patient.id})}" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

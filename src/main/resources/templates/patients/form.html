@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editMode} ? 'Edit Patient' : 'Register Patient')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar(${activePage})}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${editMode} ? 'Edit Patient Record' : 'Patient Registration'">Patient Registration</h1>
+            <p class="page-subtitle">Enter accurate patient contact and demographic details.</p>
+        </div>
+        <a th:href="@{/patients}" class="btn btn-secondary">&larr; Back to Directory</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <section class="card">
+        <form method="post"
+              th:action="${editMode} ? @{/patients/{id}(id=${patient.id})} : @{/patients}"
+              th:object="${patient}">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="patientCode">Patient ID</label>
+                    <input id="patientCode" type="text" th:field="*{patientCode}" required placeholder="e.g. PAT-1006">
+                    <span class="field-error" th:if="${#fields.hasErrors('patientCode')}" th:errors="*{patientCode}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input id="fullName" type="text" th:field="*{fullName}" required placeholder="e.g. Diya Kulkarni">
+                    <span class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateOfBirth">Date of Birth</label>
+                    <input id="dateOfBirth" type="date" th:field="*{dateOfBirth}" required>
+                    <span class="field-error" th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" th:field="*{gender}" required>
+                        <option value="">-- Select Gender --</option>
+                        <option th:each="g : ${genders}" th:value="${g}" th:text="${g.displayName}"></option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" type="text" th:field="*{phone}" required placeholder="e.g. +91-98100-11223">
+                    <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" th:field="*{email}" required placeholder="e.g. patient@example.org">
+                    <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="address">Residential Address</label>
+                    <textarea id="address" rows="3" th:field="*{address}" required placeholder="Street, City, Postal Code"></textarea>
+                    <span class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"
+                        th:text="${editMode} ? 'Save Changes' : 'Register Patient'">Register Patient</button>
+                <a th:href="@{/patients}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
